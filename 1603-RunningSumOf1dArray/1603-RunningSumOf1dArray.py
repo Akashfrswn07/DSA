@@ -1,7 +1,10 @@
-# Last updated: 10/12/2026, 7:18:50 pm
-##in place prefix sum
+# Last updated: 10/12/2026, 7:29:20 pm
+## prefix sum array 
 class Solution:
     def runningSum(self, nums: list[int]) -> list[int]:
-       for i in range(1,len(nums)):
-            nums[i] += nums[i-1]
-       return nums
+        n=len(nums)
+        r=[0]*n
+        r[0]=nums[0]
+        for i in range(1,n):
+          r[i] = nums[i] + r[i-1]
+        return r
